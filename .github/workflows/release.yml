@@ -12,7 +12,7 @@ jobs:
   build:
     strategy:
       matrix:
-        os: [macos-latest, windows-latest]
+        os: [macos-latest, windows-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -31,6 +31,9 @@ jobs:
       - name: Build Windows app
         if: runner.os == 'Windows'
         run: npx electron-builder --win --publish never
+      - name: Build Linux app
+        if: runner.os == 'Linux'
+        run: npx electron-builder --linux --publish never
       - name: Give the files clear names
         shell: bash
         run: |
@@ -38,12 +41,12 @@ jobs:
           cd dist
           for f in *; do
             case "$f" in
-              *mac-arm64.dmg) cp "$f" ../out/Nirvain-Mac-AppleChip.dmg ;;
-              *mac-x64.dmg)   cp "$f" ../out/Nirvain-Mac-Intel.dmg ;;
-              *mac-arm64.zip) cp "$f" ../out/Nirvain-Mac-AppleChip.zip ;;
-              *mac-x64.zip)   cp "$f" ../out/Nirvain-Mac-Intel.zip ;;
-              Nirvain-Windows-Setup.exe) cp "$f" ../out/Nirvain-Windows-Setup.exe ;;
+              *mac-universal.dmg) cp "$f" ../out/Nirvain-Mac.dmg ;;
+              *mac-universal.zip) cp "$f" ../out/Nirvain-Mac.zip ;;
+              Nirvain-Windows-Setup-x64.exe) cp "$f" ../out/Nirvain-Windows-Setup.exe ;;
+              Nirvain-Windows-Setup-arm64.exe) cp "$f" ../out/Nirvain-Windows-ARM-Setup.exe ;;
               *win-x64.zip)   cp "$f" ../out/Nirvain-Windows-Portable.zip ;;
+              *.AppImage)     cp "$f" ../out/Nirvain-Linux.AppImage ;;
             esac
           done
           ls -la ../out
@@ -72,9 +75,10 @@ jobs:
           files: out/*
           body: |
             Download the file for your computer:
-            - **Mac with Apple chip (M1, M2, M3, M4):** Nirvain-Mac-AppleChip.dmg
-            - **Mac with Intel chip:** Nirvain-Mac-Intel.dmg
-            - **Windows 10 or 11:** Nirvain-Windows-Setup.exe
+            - **Any Mac (Apple chip M1 to M5, or Intel):** Nirvain-Mac.dmg
+            - **Windows 10 or 11 (most laptops):** Nirvain-Windows-Setup.exe
+            - **Windows on ARM (Snapdragon, Surface Pro X):** Nirvain-Windows-ARM-Setup.exe
+            - **Linux:** Nirvain-Linux.AppImage
 
             First time on Mac: open the file, drag Nirvain to Applications, then right-click Nirvain and choose Open. If macOS still blocks it: System Settings, Privacy and Security, Open Anyway.
             First time on Windows: if a blue box says "Windows protected your PC", press More info, then Run anyway.
