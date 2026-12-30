@@ -59,6 +59,12 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: desktop/package.json
+          sparse-checkout-cone-mode: false
+      - id: ver
+        run: echo "tag=v$(node -p "require('./desktop/package.json').version")" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
         with:
           path: out
@@ -69,8 +75,8 @@ jobs:
         with:
           repository: arushvantore/nirvain-download
           token: ${{ secrets.RELEASE_TOKEN }}
-          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'v0.3.0' }}
-          name: Nirvain ${{ github.ref_type == 'tag' && github.ref_name || 'v0.3.0' }}
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: Nirvain ${{ steps.ver.outputs.tag }}
           make_latest: true
           files: out/*
           body: |

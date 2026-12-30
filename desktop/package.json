@@ -1,7 +1,7 @@
 {
   "name": "nirvain",
   "productName": "Nirvain",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "Your AI team and your tools, at the top of your screen.",
   "main": "main.js",
