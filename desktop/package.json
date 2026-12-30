@@ -1,14 +1,14 @@
 {
   "name": "nirvain",
   "productName": "Nirvain",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Your AI team and your tools, at the top of your screen.",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
     "test": "node --test",
-    "build": "electron-builder --mac dir",
+    "build": "electron-builder",
     "server": "node server/server.js"
   },
   "devDependencies": {
@@ -16,7 +16,7 @@
     "electron-builder": "^26.0.0"
   },
   "build": {
-    "appId": "app.nirvain.mac",
+    "appId": "app.nirvain.desktop",
     "files": [
       "main.js",
       "preload.js",
@@ -36,14 +36,50 @@
       },
       "icon": "icon.png",
       "target": [
-        "zip"
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
       ]
     },
     "win": {
       "icon": "icon.png",
       "target": [
-        "zip"
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
       ]
+    },
+    "artifactName": "Nirvain-${os}-${arch}.${ext}",
+    "publish": null,
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "artifactName": "Nirvain-Windows-Setup.${ext}"
+    },
+    "dmg": {
+      "title": "Nirvain"
     }
   },
   "author": "Arush Prasad"

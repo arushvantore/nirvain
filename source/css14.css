@@ -16,3 +16,7 @@
 #main>*{animation:none}#main.still :is(#heat button,.kits button,.card,.tile,#chat li,.opts li,.line li,.tower li,.dash>*,.fixl li){animation:none!important}
 .exs{margin:-2px 0 4px;align-items:center}.exs .tlab{margin-right:2px}
 .recent{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}.recent .tlab{margin-right:4px}.chip.rc{display:inline-flex;align-items:center;gap:6px;padding:0 12px 0 9px}.chip.rc .i{width:14px;height:14px}
+.dlc{gap:12px}.dlmain .dlb{width:100%;justify-content:center;height:52px!important;font-size:15px!important}
+.dlgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dlb{display:inline-flex;align-items:center;gap:8px;height:auto!important;min-height:44px;padding:8px 14px!important;text-decoration:none;color:inherit;border-radius:14px!important}.dlb .i{width:16px;height:16px;flex:none}.dlb span{font-weight:600}.dlb em{font-style:normal;font-size:11.5px;color:var(--dim);margin-left:auto}.dlmain .dlb em{color:inherit;opacity:.6;margin-left:6px}
+#getit{height:40px;padding:0 20px;margin-left:8px}
+@media(max-width:560px){.dlgrid{grid-template-columns:1fr}}

@@ -1,0 +1,80 @@
+name: Build and release the apps
+# Runs when you push a tag like v0.3.0, or from the Actions tab.
+# Builds the Mac app (Apple chip and Intel) and the Windows app, then
+# publishes them to the public repo arushvantore/nirvain-download.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - name: Build Mac app
+        if: runner.os == 'macOS'
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npx electron-builder --mac --publish never
+      - name: Build Windows app
+        if: runner.os == 'Windows'
+        run: npx electron-builder --win --publish never
+      - name: Give the files clear names
+        shell: bash
+        run: |
+          mkdir -p out
+          cd dist
+          for f in *; do
+            case "$f" in
+              *mac-arm64.dmg) cp "$f" ../out/Nirvain-Mac-AppleChip.dmg ;;
+              *mac-x64.dmg)   cp "$f" ../out/Nirvain-Mac-Intel.dmg ;;
+              *mac-arm64.zip) cp "$f" ../out/Nirvain-Mac-AppleChip.zip ;;
+              *mac-x64.zip)   cp "$f" ../out/Nirvain-Mac-Intel.zip ;;
+              Nirvain-Windows-Setup.exe) cp "$f" ../out/Nirvain-Windows-Setup.exe ;;
+              *win-x64.zip)   cp "$f" ../out/Nirvain-Windows-Portable.zip ;;
+            esac
+          done
+          ls -la ../out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apps-${{ runner.os }}
+          path: desktop/out/*
+          if-no-files-found: error
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - name: Make checksums so people can check the files are untouched
+        run: cd out && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - uses: softprops/action-gh-release@v2
+        with:
+          repository: arushvantore/nirvain-download
+          token: ${{ secrets.RELEASE_TOKEN }}
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'v0.3.0' }}
+          name: Nirvain ${{ github.ref_type == 'tag' && github.ref_name || 'v0.3.0' }}
+          make_latest: true
+          files: out/*
+          body: |
+            Download the file for your computer:
+            - **Mac with Apple chip (M1, M2, M3, M4):** Nirvain-Mac-AppleChip.dmg
+            - **Mac with Intel chip:** Nirvain-Mac-Intel.dmg
+            - **Windows 10 or 11:** Nirvain-Windows-Setup.exe
+
+            First time on Mac: open the file, drag Nirvain to Applications, then right-click Nirvain and choose Open. If macOS still blocks it: System Settings, Privacy and Security, Open Anyway.
+            First time on Windows: if a blue box says "Windows protected your PC", press More info, then Run anyway.

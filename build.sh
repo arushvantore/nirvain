@@ -2,6 +2,7 @@
 # Builds everything from source/: the website (site/) and the Mac app page (desktop/index.html).
 set -euo pipefail
 cd "$(dirname "$0")/source"
+mkdir -p app
 python3 patch3.py && python3 patch4.py && python3 mk.py
 cp app/index.html ../desktop/index.html
 python3 site.py
