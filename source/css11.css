@@ -1,0 +1,18 @@
+/* ===== polish round 2 ===== */
+:root{--ih:476px}.wide{--ih:720px}
+/* content fades out at the bottom edge instead of being cut */
+#main{-webkit-mask-image:linear-gradient(#000 calc(100% - 34px),#0000);mask-image:linear-gradient(#000 calc(100% - 34px),#0000);padding-bottom:40px}
+/* cards rise in one after another (movement only, no blur) */
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}}
+/* the pink button breathes */
+#dnow i{position:relative}#dnow i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--io);opacity:0;animation:ring 2.8s ease-out infinite}.on #dnow i::after{animation:none}@keyframes ring{0%{opacity:.7;transform:scale(.85)}70%,100%{opacity:0;transform:scale(1.35)}}
+/* a small live light beside the status word */
+#stat::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:7px;vertical-align:1px;background:#33d17a;box-shadow:0 0 0 3px rgb(51 209 122/.18)}#isl.busy #stat::before{background:var(--io);box-shadow:0 0 0 3px rgb(255 61 143/.2);animation:pulse 1s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}#stat.shim::before{display:none}
+/* long numbers stay on one line */
+.so .n.s2{font-size:22px!important;line-height:1.15}
+/* tiles: a thin light line follows the top edge on hover */
+.tile,.so,.acard{position:relative}.tile::before,.so::before,.acard::before{content:"";position:absolute;left:14px;right:14px;top:0;height:1px;background:linear-gradient(90deg,#0000,rgb(var(--w)/.45),#0000);opacity:0;transform:scaleX(.3);transition:opacity .3s,transform .5s var(--snap)}.tile:hover::before,.so:hover::before,.acard:hover::before{opacity:1;transform:none}
+.tile,.so,.acard,.lay button{transition:transform .35s var(--snap),background .2s}.tile:hover,.so:hover{transform:translateY(-2px)}
+/* the wallpaper mark steps back while the island is open */
+#back[inert] .orb{opacity:.22;transform:translateY(12vh) scale(.86)}
+@media(prefers-reduced-motion:reduce){#main>*,#main *{animation:none!important}#dnow i::after{display:none}}

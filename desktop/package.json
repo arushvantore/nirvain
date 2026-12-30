@@ -1,0 +1,50 @@
+{
+  "name": "nirvain",
+  "productName": "Nirvain",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Your AI team and your tools, at the top of your screen.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "build": "electron-builder --mac dir",
+    "server": "node server/server.js"
+  },
+  "devDependencies": {
+    "electron": "^45.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "app.nirvain.mac",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "system.js",
+      "usage.js",
+      "icon.png",
+      "trayTemplate.png",
+      "trayTemplate@2x.png"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "identity": "-",
+      "extendInfo": {
+        "LSUIElement": true,
+        "NSAppleEventsUsageDescription": "Nirvain controls apps when you ask it to."
+      },
+      "icon": "icon.png",
+      "target": [
+        "zip"
+      ]
+    },
+    "win": {
+      "icon": "icon.png",
+      "target": [
+        "zip"
+      ]
+    }
+  },
+  "author": "Arush Prasad"
+}

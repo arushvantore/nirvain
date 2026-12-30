@@ -1,0 +1,40 @@
+/* ===== Nirvain, from Arush's Pinterest board: graphite frosted glass over fog, LED dots, one pink button ===== */
+:root{--io:#ff3d8f;--w:236 236 238;--bg:#101011;--ink:#ececee;--dim:#9b9ba1;--edge:#5f5f66;--line:rgb(255 255 255/.08);--ac:#ececee;--on:#111113;--glass:rgb(255 255 255/.05);--deep:rgb(24 24 26/.92);--rim:inset 0 1px 0 rgb(255 255 255/.07),inset 0 0 0 1px rgb(255 255 255/.06);--lift:0 20px 40px -24px #000;--led:Doto,ui-monospace,monospace}
+:root.light{--io:#d81b6f;--w:20 20 22;--bg:#ededee;--ink:#141416;--dim:#56565c;--edge:#86868d;--line:rgb(0 0 0/.08);--ac:#141416;--on:#fff;--glass:rgb(255 255 255/.55);--deep:rgb(245 245 246/.92);--rim:inset 0 1px 0 #fff,inset 0 0 0 1px rgb(0 0 0/.06);--lift:0 20px 40px -26px rgb(0 0 0/.4)}
+body{background:#0c0c0d}.light body{background:#d9d9db}
+/* no blur on anything you read */
+#main,#main>*,#isl.boot #main>*,#main.far,.wl,#tabs button,#pins button,.on #tabs button,.on #pins button,#dnow{filter:none!important}
+@keyframes slide{from{opacity:0;transform:translateX(calc(var(--dx,0px)*.35))}}@keyframes bootin{from{opacity:0;transform:translateY(-6px)}}
+#main.far{opacity:.35;transform:none}#sweep,.hud,#panel::before{display:none}.aur{display:none!important}
+/* the island: one frosted graphite pane */
+#isl.open{background:rgb(18 18 20/.72);backdrop-filter:blur(30px) saturate(1.2);-webkit-backdrop-filter:blur(30px) saturate(1.2);box-shadow:0 30px 70px -30px #000,inset 0 0 0 1px rgb(255 255 255/.07);border-radius:0 0 34px 34px}.light #isl.open{background:rgb(244 244 245/.72);box-shadow:0 30px 70px -36px rgb(0 0 0/.5),inset 0 0 0 1px rgb(0 0 0/.06)}.app #isl.open{background:rgb(18 18 20/.97)}.light .app #isl.open,.light .app.app #isl.open{background:rgb(244 244 245/.98)}
+#isl.open::before{display:none}
+h2{font-size:21px;font-weight:600;letter-spacing:-.02em}#say:not(.mid):not(.long){font-size:24px}.dim{color:var(--dim)}
+.tile,.card,.list,.stats>li,.lay button,.flow li,.glass,.so,.acard{background:var(--glass)!important;box-shadow:var(--rim)!important;border-radius:16px!important}
+:is(.tile,.card,.kits .glass,.opts .glass,.acard,.phones .glass)::after,.light :is(.tile,.card,.kits .glass,.opts .glass,.acard,.phones .glass)::after{background:radial-gradient(140px circle at var(--mx,50%) var(--my,50%),rgb(255 255 255/.35),#0000 70%)!important}
+.btn{background:rgb(var(--w)/.09);border-radius:12px}.btn.go,.light .btn.go{background:var(--ac);color:var(--on);border-radius:12px}.btn.go:hover{box-shadow:0 0 0 3px rgb(var(--w)/.18)}.in,#form .in{border-radius:12px;border-color:rgb(var(--w)/.22);background:rgb(0 0 0/.18)}.light .in,.light #form .in{background:rgb(255 255 255/.6)}#form .btn{border-radius:12px}
+.seg,.light .seg{border-radius:12px;background:rgb(var(--w)/.07)}.seg button{border-radius:9px}.note{border-radius:12px}
+.sw[aria-checked=true]{background:var(--io)}.sw[aria-checked=true]::after{background:#fff!important}
+/* LED numbers, like the dot-matrix widgets on the board */
+.big,.tile .n,.so .n,#tnum2,.stats b,.rev .n,.opts .xl,.cartt .xl,#stat.num,.lap .n{font-family:var(--led)!important;font-weight:800!important;letter-spacing:.02em!important;font-style:normal!important}.g3 .n,.so .n{font-size:30px}
+/* thinking: a pixel loader, not a glow */
+.shim,#stat.shim{color:var(--ink)!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;animation:none!important}#stat.shim::before,strong.shim::before,b.shim::before,em.shim::before,p.shim::before{content:"";display:inline-block;width:11px;height:11px;margin-right:7px;vertical-align:-1px;background:radial-gradient(circle,var(--io) 1.3px,#0000 1.6px) 0 0/3.7px 3.7px;animation:pix 1s steps(4) infinite}@keyframes pix{0%{clip-path:inset(0 66% 66% 0)}25%{clip-path:inset(0 0 66% 33%)}50%{clip-path:inset(33% 0 0 33%)}75%{clip-path:inset(33% 33% 0 0)}}
+#isl.busy:not(.open)::after,.beam::after{background:conic-gradient(from var(--a),#0000 0 82%,var(--io) 96%,#0000 99%)!important}
+/* the menu: one pink + under the island; it opens a frosted list */
+#dock{top:calc(min(var(--ih),100vh - 150px) + 16px)}#arcs{display:none}
+#dnow,.light #dnow{height:44px;padding:0 16px 0 5px;gap:10px;background:rgb(22 22 24/.82);color:#ececee;box-shadow:inset 0 0 0 1px rgb(255 255 255/.08),0 14px 30px -14px #000;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-radius:99px}.light #dnow{background:rgb(250 250 251/.9);color:#141416;box-shadow:inset 0 0 0 1px rgb(0 0 0/.07),0 14px 30px -16px rgb(0 0 0/.4)}
+#dnow i,.on #dnow i{width:34px;height:34px;background:var(--io)!important;color:#fff!important;box-shadow:0 6px 16px -6px var(--io);transition:rotate .45s var(--snap)}.on #dnow i{rotate:45deg}#dnow::after{display:none}.on #dnow{scale:1}
+#tabs,#pins{position:absolute;left:0;width:440px;margin-left:-220px;display:grid!important;grid-template-columns:1fr 1fr;gap:2px;padding:8px;border-radius:20px;background:rgb(22 22 24/.86);backdrop-filter:blur(30px) saturate(1.2);-webkit-backdrop-filter:blur(30px) saturate(1.2);box-shadow:inset 0 0 0 1px rgb(255 255 255/.08),0 30px 60px -24px #000;opacity:0!important;transform:translateY(-12px) scale(.96);transform-origin:50% 0;transition:opacity .22s,transform .45s var(--snap),visibility 0s .3s;visibility:hidden;pointer-events:none}.light #tabs,.light #pins{background:rgb(250 250 251/.92);box-shadow:inset 0 0 0 1px rgb(0 0 0/.06),0 30px 60px -28px rgb(0 0 0/.45)}
+#tabs{top:56px}#pins{top:212px;grid-template-columns:repeat(3,1fr)}.on #tabs,.on #pins{opacity:1!important;transform:none;visibility:visible;pointer-events:auto;transition:opacity .22s,transform .5s var(--snap)}.on #pins{transition-delay:.06s}
+#tabs button,#pins button,.on #tabs button,.on #pins button{position:relative;width:auto;margin:0;display:flex;align-items:center;justify-content:flex-start;gap:11px;height:44px;padding:0 10px;border-radius:12px;color:var(--ink);text-align:left;opacity:0;visibility:visible;transform:translateY(6px);transition:opacity .25s,transform .4s var(--snap),background .15s;transition-delay:0s}
+.on #tabs button,.on #pins button{opacity:1;transform:none;transition-delay:calc(var(--i)*28ms + 40ms)}
+#tabs i,#pins i,.light #tabs i,.light #pins i{width:30px;height:30px;border-radius:9px;background:rgb(var(--w)/.08)!important;box-shadow:none!important;scale:1!important;backdrop-filter:none;color:var(--ink)}#tabs span,#pins span,.light #tabs span,.light #pins span{font-size:14px;font-weight:500;text-shadow:none!important;max-width:none!important}
+#tabs button:hover,#pins button:hover,#dock .aim{background:rgb(var(--w)/.08)}#dock button:hover i{box-shadow:none!important}#tabs [aria-current] i{background:var(--io)!important;color:#fff!important}#tabs [aria-current]{background:rgb(var(--w)/.06)}#dock .aim i{background:var(--ink)!important;color:var(--on)!important;box-shadow:none!important}#dock .aim span{color:var(--ink)}#dock .hit{background:rgb(var(--w)/.14)!important}#dock .hit i{scale:1!important}
+.fan #back .orb{opacity:.18}
+/* the wallpaper centre */
+#back h1{font-weight:600;letter-spacing:-.045em}#back p{color:#c8c8cc}.light #back p{color:#3a3a3f}
+.hero .orb,.hero:has(#say) .orb{width:64px!important;height:64px!important;margin:0}
+.wb .cur i{background:var(--io)!important}.tk .hot,.nd path{stroke:var(--io);fill:var(--io)}.ar1{stroke:var(--ink)}.fr,.sp path{background:var(--io);stroke:var(--ink)}.sp path{stroke:var(--ink)}
+#stage{background:radial-gradient(110% 90% at 50% 116%,hsl(var(--song,330) 70% 40%/.6),#0000 70%),#0b0b0c}
+@media(max-width:700px){#tabs,#pins{width:calc(100vw - 28px);margin-left:calc(50px - 50vw + -36px)}#tabs,#pins{left:0;margin-left:calc(-50vw + 14px)}#pins{grid-template-columns:1fr 1fr;top:212px}}
+@media(prefers-reduced-motion:reduce){#tabs,#pins,#tabs button,#pins button{transition:none!important}}
